@@ -928,6 +928,14 @@ footer a:hover{color:var(--cyan)}
     <div class="grid3 st" style="--i:2" id="grid">
 
       <div class="card" data-cat="llm">
+        <p class="kicker">LLM Security · Fine-tuning</p>
+        <h3>AgentTrace</h3>
+        <p class="tagline">A prompt-injection detector for AI agents: Qwen3-0.6B fine-tuned with LoRA on free Colab, scoring each tool output before the agent reads it. On reworded attacks with goals unseen in training it caught 65.6% at a 5% false-alarm budget, nearly 4× DeBERTa. In a live AgentDojo agent, 0 of 42 attacks got through, against 7 with no defense.</p>
+        <div class="chips"><span class="chip">Qwen3</span><span class="chip">LoRA</span><span class="chip">Unsloth</span><span class="chip">AgentDojo</span></div>
+        <a class="repo" href="https://github.com/princy2352/AgentTrace" target="_blank" rel="noopener">View repository <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="card" data-cat="llm">
         <p class="kicker">LLM · Fine-tuning</p>
         <h3>Natural Language → SQL</h3>
         <p class="tagline">Fine-tuned Llama 3.1 and Mistral 7B on 100,000+ SQL examples with Unsloth, reaching a 60% reduction in training loss. 4-bit quantization with LoRA adapters brought the trainable footprint to ~1% of model size so it runs on consumer GPUs, with custom tokenization pipelines for joins and filtering.</p>
