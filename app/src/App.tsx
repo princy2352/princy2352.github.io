@@ -9,6 +9,7 @@ import CountUp from './components/reactbits/CountUp';
 import ShinyText from './components/reactbits/ShinyText';
 import ScrollVelocity from './components/reactbits/ScrollVelocity';
 import ExplodedView from './components/ExplodedView';
+import PyRepl from './components/PyRepl';
 import Work from './components/Work';
 import Experience from './components/Experience';
 import { LINKS, MARQUEE, METRICS, TOOLBOX } from './data';
@@ -117,6 +118,35 @@ export default function App() {
     }
   };
 
+  const ctas = (
+    <div className="ctas">
+      <a className="btn btn-solid" href={LINKS.resume} target="_blank" rel="noopener">
+        Résumé <span aria-hidden="true">↗</span>
+      </a>
+      <button className="btn" onClick={copy} type="button">
+        {copied ? 'Copied ✓' : LINKS.email}
+      </button>
+      <a className="btn btn-ghost" href={LINKS.github} target="_blank" rel="noopener">
+        GitHub
+      </a>
+      <a className="btn btn-ghost" href={LINKS.linkedin} target="_blank" rel="noopener">
+        LinkedIn
+      </a>
+    </div>
+  );
+  const meta = (
+    <p className="eyebrow hero-meta">
+      <span>Boston, MA</span>
+      <span className="hide-sm">42.36° N, 71.06° W</span>
+      <BostonClock />
+    </p>
+  );
+  const cue = (
+    <a className="scroll-cue" href="#system" onClick={(e) => go(e, 'system')}>
+      <ShinyText text="Scroll to take it apart" speed={3} color="#7d838c" shineColor="#f3f1ec" />
+      <span aria-hidden="true" className="cue-line" />
+    </a>
+  );
 
   return (
     <>
@@ -147,49 +177,23 @@ export default function App() {
 
       <main id="main">
         {/* ---------------- HERO ---------------- */}
-        <header className="hero" id="top">
+        <header className="hero hero-b" id="top">
           <div className="hero-grid" aria-hidden="true" />
-          <div className="wrap hero-in">
-            <p className="eyebrow hero-meta">
-              <span>Boston, MA</span>
-              <span className="hide-sm">42.36° N, 71.06° W</span>
-              <BostonClock />
-            </p>
-
-            <h1 className="hero-name">
-              <SplitText text="Princy" tag="span" className="hn-line" effect="rise" splitType="chars" delay={40} duration={0.9} trigger="load" mask textAlign="left" />
-              <SplitText text="Patel." tag="span" className="hn-line accent-last" effect="rise" splitType="chars" delay={40} duration={0.9} trigger="load" mask textAlign="left" />
-            </h1>
-
-            <div className="hero-copy">
+          <div className="wrap hero-in hb-grid">
+            <div>
+              {meta}
+              <h1 className="hb-name">
+                <SplitText text="Princy Patel" tag="span" className="hn-line hb-inline" effect="rise" splitType="chars" delay={30} duration={0.8} trigger="load" mask textAlign="left" />
+              </h1>
               <p className="lede">
-                I build machine learning systems end to end, from the feature pipeline to the endpoint. Lately that means{' '}
-                <FocusRotator />.
+                I build machine learning systems end to end, from the feature pipeline to the endpoint. Lately that means <FocusRotator />.
               </p>
-              <p className="sub">
-                Most recently at Fidelity Investments. MS at Northeastern, December 2026.
-              </p>
-              <div className="ctas">
-                  <a className="btn btn-solid" href={LINKS.resume} target="_blank" rel="noopener">
-                    Résumé <span aria-hidden="true">↗</span>
-                  </a>
-                  <button className="btn" onClick={copy} type="button">
-                    {copied ? 'Copied ✓' : LINKS.email}
-                  </button>
-                <a className="btn btn-ghost" href={LINKS.github} target="_blank" rel="noopener">
-                  GitHub
-                </a>
-                <a className="btn btn-ghost" href={LINKS.linkedin} target="_blank" rel="noopener">
-                  LinkedIn
-                </a>
-              </div>
+              <p className="sub">Most recently at Fidelity Investments. MS at Northeastern, December 2026.</p>
+              {ctas}
             </div>
-
-            <a className="scroll-cue" href="#system" onClick={(e) => go(e, 'system')}>
-              <ShinyText text="Scroll to take it apart" speed={3} color="#7d838c" shineColor="#f3f1ec" />
-              <span aria-hidden="true" className="cue-line" />
-            </a>
+            <PyRepl />
           </div>
+          <div className="wrap hb-cue">{cue}</div>
         </header>
 
         {/* ---------------- EXPLODED VIEW ---------------- */}
